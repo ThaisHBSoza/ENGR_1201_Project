@@ -7,3 +7,5 @@ class Player:
         self.character = "knight"
         self.health = 100
         self.damage = 50
+        self.inventory = None #TODO: make classes/function for potions (healing, )
+        self.attacks = None #TODO: make classes/function attacks ()

@@ -1,11 +1,19 @@
 from Utils import MENU_ITEMS
 import curses
 
-def draw_menu(stdscr, selected_idx):
+def draw_menu(stdscr: curses.window, selected_idx: int):
     stdscr.clear()
     height, width = stdscr.getmaxyx()
 
-    title = "Select an Option"
+    title = '''
+    
+  ___  _     _            ____  ____   ____ 
+ / _ \| | __| | ___ _ __ |  _ \|  _ \ / ___|
+| | | | |/ _` |/ _ \ '_ \| |_) | |_) | |  _ 
+| |_| | | (_| |  __/ | | |  _ <|  __/| |_| |
+ \___/|_|\__,_|\___|_| |_|_| \_\_|    \____|
+    
+    ''' #TODO make a nice title screen
     title_x = max(0, (width - len(title)) // 2)
     stdscr.addstr(1, title_x, title, curses.A_BOLD)
 
@@ -23,7 +31,7 @@ def draw_menu(stdscr, selected_idx):
 
     stdscr.refresh()
 
-def run_menu(stdscr):
+def run_menu(stdscr: curses.window):
     curses.curs_set(0)
     stdscr.keypad(True)
     selected_idx = 0
