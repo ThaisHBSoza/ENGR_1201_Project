@@ -1,70 +1,49 @@
-import os
+from Utils import MENU_ITEMS
+import curses
 
-run = True
-menu = True 
-play = False
-tutorial= False
+def draw_menu(stdscr, selected_idx):
+    stdscr.clear()
+    height, width = stdscr.getmaxyx()
 
-HP = 45 #Subject to change
-ATK = 7 #Subject to change
+    title = "Select an Option"
+    title_x = max(0, (width - len(title)) // 2)
+    stdscr.addstr(1, title_x, title, curses.A_BOLD)
 
-def clear():
-    os.system("cls")
-
-def save():
-    dic  = [name, str(HP), str(ATK)]
-    with open("load.txt", 'w') as f:
-        for item in dic:
-            f.write(f'{item}\n')
-
-def load():
-    dic = []
-    with open("load.txt","r") as f:
-        for line in f:
-            dic.append(line.strip())
-    return dic
-
-while run:
-    while menu:
-        clear()
-        print("1. New Game")
-        print("2. Load Game")
-        print("3. Tutorial")
-        print("4. Quit Game")
-
-        if tutorial:        #This whole thing needs to be changed...we need to add some rules that will pop up
-            print("How to Play")
-            tutorial = False
-            choice = ""
-            input (" > ")
+    for idx, item in enumerate(MENU_ITEMS):
+        y = 3 + idx
+        x = max(0, (width - len(item)) // 2)
+        if y >= height - 1:
+            break
+        if idx == selected_idx:
+            stdscr.attron(curses.A_REVERSE)
+            stdscr.addstr(y, x, item)
+            stdscr.attroff(curses.A_REVERSE)
         else:
-            choice = input (" # ")
+            stdscr.addstr(y, x, item)
 
-        if choice == "1":
-            clear()
-            name= input("# What is your name? ")
-            menu = False
-            play = True
-        elif choice == "2":
-            name, HP_text, ATK_text = load()
-            HP = int(HP_text)
-            ATK = int(ATK_text)
-            clear()
-            input ("> ")
-            menu = False
-            play = True
-        elif choice == "3":
-            tutorial = True
-        elif choice == "4":
-            quit()
+    stdscr.refresh()
 
-    while play:
-        print(name)
-        save()    #autosave
+def run_menu(stdscr):
+    curses.curs_set(0)
+    stdscr.keypad(True)
+    selected_idx = 0
 
-        destination = input(" # ")
+    while True:
+        draw_menu(stdscr, selected_idx)
+        key = stdscr.getch()
 
-        if destination == "0":
-            play = False
-            menu = True
-            save()
+        if key == curses.KEY_UP:
+            selected_idx = (selected_idx - 1) % len(MENU_ITEMS)
+        elif key == curses.KEY_DOWN:
+            selected_idx = (selected_idx + 1) % len(MENU_ITEMS)
+        elif key in (curses.KEY_ENTER, 10, 13):
+            choice = MENU_ITEMS[selected_idx]
+            stdscr.clear()
+            stdscr.addstr(2, 2, f"Selected: {choice}")
+            stdscr.addstr(4, 2, "Press any key to exit...")
+            stdscr.refresh()
+            stdscr.getch()
+            break
+
+def menu():
+    curses.wrapper(run_menu)
