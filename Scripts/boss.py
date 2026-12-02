@@ -1,3 +1,5 @@
+from player import Player
+
 class Boss:
     '''
     Attributes and global configurations for our boss.
@@ -6,4 +8,6 @@ class Boss:
         self.character = "werewolf"
         self.health = 300
         self.damage = 25
-        self.attacks = None
+    
+    def abilities(target: Player):
+        return

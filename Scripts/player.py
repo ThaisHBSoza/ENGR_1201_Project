@@ -1,3 +1,6 @@
+from boss import Boss
+from items import health_potion, defense_potion
+
 class Player:
     '''
     Attributes and global configurations for our player.
@@ -7,5 +10,14 @@ class Player:
         self.character = "knight"
         self.health = 100
         self.damage = 50
-        self.inventory = None #TODO: make classes/function for potions (healing, )
-        self.attacks = None #TODO: make classes/function attacks ()
+        self.inventory = None #TODO: make classes/function for potions (healing)
+    
+    def abilities(target: Boss):
+        
+        return
+    
+    def inventory(item: str):
+        if item == "":
+            health_potion()
+        elif item == "":
+            defense_potion()

@@ -1,18 +1,16 @@
-from Utils import MENU_ITEMS
+from Utils import MENU_ITEMS, SCENES
 import curses
 
 def draw_menu(stdscr: curses.window, selected_idx: int):
     stdscr.clear()
     height, width = stdscr.getmaxyx()
 
-    title = '''
-    
+    title = r'''
   ___  _     _            ____  ____   ____ 
  / _ \| | __| | ___ _ __ |  _ \|  _ \ / ___|
 | | | | |/ _` |/ _ \ '_ \| |_) | |_) | |  _ 
 | |_| | | (_| |  __/ | | |  _ <|  __/| |_| |
  \___/|_|\__,_|\___|_| |_|_| \_\_|    \____|
-    
     ''' #TODO make a nice title screen
     title_x = max(0, (width - len(title)) // 2)
     stdscr.addstr(1, title_x, title, curses.A_BOLD)
@@ -45,13 +43,8 @@ def run_menu(stdscr: curses.window):
         elif key == curses.KEY_DOWN:
             selected_idx = (selected_idx + 1) % len(MENU_ITEMS)
         elif key in (curses.KEY_ENTER, 10, 13):
-            choice = MENU_ITEMS[selected_idx]
-            stdscr.clear()
-            stdscr.addstr(2, 2, f"Selected: {choice}")
-            stdscr.addstr(4, 2, "Press any key to exit...")
-            stdscr.refresh()
-            stdscr.getch()
-            break
+            # Choose the scene from `choice`
+            SCENES[selected_idx]()
 
 def menu():
     curses.wrapper(run_menu)
