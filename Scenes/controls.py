@@ -1,9 +1,9 @@
 import curses
 
-def draw_menu(stdscr: curses.window, selected_idx: int):
+def draw_controls(stdscr: curses.window, selected_idx: int):
     return
 
-def run_menu(stdscr: curses.window):
+def run_controls(stdscr: curses.window):
     return
 
 def controls():

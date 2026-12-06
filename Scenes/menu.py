@@ -22,7 +22,7 @@ def draw_menu(stdscr: curses.window, selected_idx: int):
 / /\ \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \/\ \
 \ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `' /
  `--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--' 
-    ''' #TODO make a nice title screen
+    '''
     title_lines = title.splitlines()
 
     title_y = 1
@@ -34,13 +34,12 @@ def draw_menu(stdscr: curses.window, selected_idx: int):
         if y >= height - 1:
             break
 
-        # Prevent writing beyond the right edge of the terminal
         line = line[:width - title_x - 1]
 
         stdscr.addstr(y, title_x, line, curses.A_BOLD)
 
     for idx, item in enumerate(MENU_ITEMS):
-        y = 10 + idx
+        y = 20 + idx
         x = max(0, (width - len(item)) // 2)
         if y >= height - 1:
             break
