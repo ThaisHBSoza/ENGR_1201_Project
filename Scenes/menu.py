@@ -39,7 +39,7 @@ def draw_menu(stdscr: curses.window, selected_idx: int):
         stdscr.addstr(y, title_x, line, curses.A_BOLD)
 
     for idx, item in enumerate(MENU_ITEMS):
-        y = 20 + idx
+        y = 3 + len(title_lines) + idx
         x = max(0, (width - len(item)) // 2)
         if y >= height - 1:
             break
@@ -68,6 +68,7 @@ def run_menu(stdscr: curses.window):
         elif key in (curses.KEY_ENTER, 10, 13):
             # Choose the scene from `choice`
             SCENES[selected_idx]()
+        
 
 def menu():
     curses.wrapper(run_menu)
