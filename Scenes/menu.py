@@ -68,7 +68,6 @@ def run_menu(stdscr: curses.window):
         elif key in (curses.KEY_ENTER, 10, 13):
             # Choose the scene from `choice`
             SCENES[selected_idx]()
-        
 
 def menu():
     curses.wrapper(run_menu)

@@ -1,1 +1,2 @@
+just_playback==1.0.0
 windows-curses==2.4.2
