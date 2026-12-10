@@ -1,7 +1,4 @@
-from Scenes import play
-from Scenes import controls
-from Scenes import credits
-from Scenes import exit
+from pathlib import Path
 
 # World Constants
 MENU_ITEMS = [
@@ -11,14 +8,8 @@ MENU_ITEMS = [
     "Exit"
 ]
 
-SCENES = [
-    play,
-    controls,
-    credits,
-    exit
-]
+TYPING_SPEED = 0.05
 
-TYPING_SPEED = 0
+GENERAL_MUSIC = Path(__file__).resolve().parent.parent / "Assets" / "general-music.mp3"
 
-
-# Player Constants
+BOSS_MUSIC = Path(__file__).resolve().parent.parent / "Assets" / "boss-music.mp3"

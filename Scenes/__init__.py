@@ -1,6 +1,11 @@
-from .battle_scene import battle_scene
+from .play import play
 from .controls import controls
 from .credits import credits
 from .exit import exit
-from .play import play
-from .menu import menu
+
+SCENES = [
+    play,
+    controls,
+    credits,
+    exit
+]

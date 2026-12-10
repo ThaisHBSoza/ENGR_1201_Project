@@ -1,4 +1,4 @@
-from Scenes import menu
+from Scenes.menu import menu
 
 def main():
     menu()

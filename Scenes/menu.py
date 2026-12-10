@@ -1,4 +1,5 @@
-from Utils import MENU_ITEMS, SCENES
+from Utils import MENU_ITEMS, general_bgm
+from Scenes import SCENES
 import curses
 
 def draw_menu(stdscr: curses.window, selected_idx: int):
@@ -56,6 +57,9 @@ def run_menu(stdscr: curses.window):
     curses.curs_set(0)
     stdscr.keypad(True)
     selected_idx = 0
+    
+    # Play music
+    general_bgm.play()
 
     while True:
         draw_menu(stdscr, selected_idx)
@@ -67,7 +71,15 @@ def run_menu(stdscr: curses.window):
             selected_idx = (selected_idx + 1) % len(MENU_ITEMS)
         elif key in (curses.KEY_ENTER, 10, 13):
             # Choose the scene from `choice`
-            SCENES[selected_idx]()
+            SCENES[selected_idx](stdscr)
 
 def menu():
+    '''
+    Initial screen the player sees when running our game. Should show
+    the following options in this order:\n
+    Play\n
+    Controls\n
+    Credits\n
+    Exit
+    '''
     curses.wrapper(run_menu)

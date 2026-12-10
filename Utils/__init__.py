@@ -1,3 +1,8 @@
-from .consts import TYPING_SPEED, MENU_ITEMS, SCENES
-from .play_music import play_music
-from .play_sfx import play_sfx
+from .consts import (
+    TYPING_SPEED,
+    MENU_ITEMS,
+    GENERAL_MUSIC,
+    BOSS_MUSIC
+)
+from .fetch_music import general_bgm, boss_bgm
+# from .fetch_sfx import fetch_sfx

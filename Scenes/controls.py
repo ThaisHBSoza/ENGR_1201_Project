@@ -1,12 +1,8 @@
 import curses
 
-def draw_controls(stdscr: curses.window):
-    return
-
-def run_controls(stdscr: curses.window):
-    return
-
-def controls():
+def controls(stdscr: curses.window):
     '''
+    Shows the controls to the player on how to navigate
+    the game and gives an initial guide on fighting.
     '''
     return
