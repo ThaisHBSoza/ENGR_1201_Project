@@ -1,6 +1,7 @@
 from .consts import (
     TYPING_SPEED,
     MENU_ITEMS,
+    CREDITS,
     GENERAL_MUSIC,
     BOSS_MUSIC
 )
