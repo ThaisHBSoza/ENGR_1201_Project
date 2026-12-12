@@ -1,6 +1,7 @@
 from Scenes.battle_scene import battle_scene
-from Utils import STORY
+from Utils import STORY, TYPING_SPEED
 import curses
+import time
 
 def play(stdscr: curses.window):
     '''
