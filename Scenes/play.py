@@ -1,22 +1,22 @@
-from Utils import general_bgm, boss_bgm
+from Scenes.battle_scene import battle_scene
+from Utils import STORY
 import curses
 
 def play(stdscr: curses.window):
     '''
-    Scene where the player gets introduced the setting of the
-    game and where the player begins the fight with the werewolf.
+    Scene where the player gets introduced the setting
+    of the game.
     '''
-    # Stop general, play boss
-    general_bgm.stop()
-    boss_bgm.play()
-    
-    #TODO configure this play scene to introduce the setting
-    #of the game and initialize the player's fight with the werewolf
     stdscr.clear()
-    stdscr.addstr(0, 0, "Press 'q' to exit.")
+    stdscr.addstr(0, 0, "Go to fight scene by pressing enter.")
     stdscr.refresh()
 
-    while stdscr.getch() != ord("q"):
-        pass
-    
-    return
+    # Initialize the battle
+    while True:
+        key = stdscr.getch()
+        
+        if key in (curses.KEY_ENTER, 10, 13):
+            # Allow the player to skip the dialouge and go straight to battle
+            battle_scene(stdscr)
+            
+            return

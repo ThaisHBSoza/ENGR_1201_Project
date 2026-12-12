@@ -1,5 +1,5 @@
 from just_playback import Playback
-from .consts import GENERAL_MUSIC, BOSS_MUSIC
+from Utils.consts import GENERAL_MUSIC, BOSS_MUSIC
 
 def fetch_music():
     '''

@@ -1,7 +1,11 @@
 from .consts import (
     TYPING_SPEED,
+    WEREWOLF,
+    KNIGHT,
     MENU_ITEMS,
+    TITLE,
     CREDITS,
+    STORY,
     GENERAL_MUSIC,
     BOSS_MUSIC
 )

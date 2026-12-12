@@ -1,7 +1,7 @@
-import curses
 from Utils import CREDITS
+import curses
 
-def credits(stdscr: curses.window):
+def credits(stdscr: curses.window, win_condition: str = ""):
     '''
     Scene to provide credit of our sources and assets. Allow the player to be able to
     go back to the title screen. This is also the scene that gets played when we defeat
@@ -9,7 +9,9 @@ def credits(stdscr: curses.window):
     '''
     stdscr.clear()
     height, width = stdscr.getmaxyx()
-    #I need Python to give me the position (i) and text at that position (line). 
+    #I need Python to give me the position (i) and text at that position (line).
+    #TODO: when coming to credits from battle, should display win or lose at the top
+    #use 'win_condition' for this
     for i, line in enumerate(CREDITS):
         #This allows every line to have its own row. 
         #Like the first line will be on the first row,
@@ -23,7 +25,7 @@ def credits(stdscr: curses.window):
         #This keeps text from continuing past the right edge.
         stdscr.addstr(row, col, line[:width - 1])
         
-    # Display exit instructions
+    #Display exit instructions
     exit_text = "Press Enter to Return to Menu"
     exit_row = height - 10
     exit_col = max(0, (width - len(exit_text)) // 2)
@@ -33,7 +35,7 @@ def credits(stdscr: curses.window):
     #Let's the player see the text 
     stdscr.refresh()
     
-    # Allow player to return back to menu
+    #Allow player to return back to menu
     while True:
         key = stdscr.getch()
         

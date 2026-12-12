@@ -1,34 +1,19 @@
-from Utils import MENU_ITEMS, general_bgm
+from Utils import MENU_ITEMS, TITLE, general_bgm
 from Scenes import SCENES
 import curses
 
 def draw_menu(stdscr: curses.window, selected_idx: int):
+    # Initial conditions for the terminal window screen
     stdscr.clear()
     height, width = stdscr.getmaxyx()
 
-    title = r'''
- .--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--. 
-/ .. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \
-\ \/\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ \/ /
- \/ /`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'\/ / 
- / /\                                                                                    / /\ 
-/ /\ \    ____                        _  __        __                          _  __    / /\ \
-\ \/ /   / ___|   _ _ __ ___  ___  __| | \ \      / /__ _ __ _____      _____ | |/ _|   \ \/ /
- \/ /   | |  | | | | '__/ __|/ _ \/ _` |  \ \ /\ / / _ \ '__/ _ \ \ /\ / / _ \| | |_     \/ / 
- / /\   | |__| |_| | |  \__ \  __/ (_| |   \ V  V /  __/ | |  __/\ V  V / (_) | |  _|    / /\ 
-/ /\ \   \____\__,_|_|  |___/\___|\__,_|    \_/\_/ \___|_|  \___| \_/\_/ \___/|_|_|     / /\ \
-\ \/ /                                                                                  \ \/ /
- \/ /                                                                                    \/ / 
- / /\.--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--..--./ /\ 
-/ /\ \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \.. \/\ \
-\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `'\ `' /
- `--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--'`--' 
-    '''
+    title = TITLE
     title_lines = title.splitlines()
 
     title_y = 1
     title_x = max(0, (width - max(len(line) for line in title_lines)) // 2)
 
+    # Get deminsions needed for the title
     for i, line in enumerate(title_lines):
         y = title_y + i
 
@@ -39,6 +24,7 @@ def draw_menu(stdscr: curses.window, selected_idx: int):
 
         stdscr.addstr(y, title_x, line, curses.A_BOLD)
 
+    # Get deminsions needed for menu items
     for idx, item in enumerate(MENU_ITEMS):
         y = 3 + len(title_lines) + idx
         x = max(0, (width - len(item)) // 2)
@@ -61,6 +47,7 @@ def run_menu(stdscr: curses.window):
     # Play music
     general_bgm.play()
 
+    # Check user input for navigation controls
     while True:
         draw_menu(stdscr, selected_idx)
         key = stdscr.getch()
