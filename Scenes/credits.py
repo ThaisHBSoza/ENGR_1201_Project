@@ -1,23 +1,43 @@
 import curses
 
+CREDITS = [
+    "CREDITS",
+    "",
+    "Developers:"
+    "Heather Blandon",
+    "Kyle Smith",
+    "Music (from Pixabay):",
+    "8-bit",
+    "Church",
+    "The Return of the 8-bit Era",
+    "",
+    "Title ASCII art made with:",
+    "asciiart.eu/text-to-ascii-art",
+    "",
+    "Tools used:",
+    "VS Code, GitHub Desktop",
+    "",
+    "Thanks for playing!",
+    "",
+    "Press 'q' to exit.",
+]
+
 def credits(stdscr: curses.window):
     '''
     Scene to provide credit of our sources and assets. Allow the player to be able to
     go back to the title screen. This is also the scene that gets played when we defeat
     the werewolf.
     '''
-    # Developers:
-    # Heather Blandon
-    # Kyle Smith
-    
-    # Musics Links:
-    # (8-bit) https://pixabay.com/music/video-games-8-bit-219384/
-    # (Church) https://pixabay.com/music/video-games-church-8bit-174444/
-    # (The Return of the 8-bit Era) http://pixabay.com/music/video-games-church-8bit-174444/
-    
-    # Title ASCII generation tool:
-    # https://www.asciiart.eu/text-to-ascii-art
+   
+
+
     stdscr.clear()
+    height, width = stdscr.getmaxyx()
+
+    for i, line in enumerate(CREDITS):
+        y = 1 + i
+        x = max(0,(width -len(line)) // 2)
+
     stdscr.addstr(0, 0, "Press 'q' to exit.")
     stdscr.refresh()
 
