@@ -1,0 +1,52 @@
+import curses
+
+wereimage = r'''                                                 
+                                                  
+                      :#%                         
+                  %%%%%%%%%+                      
+               -%%%%%%%%%%%%%##                   
+              %%%%%%%%%%%%%%%#%%%*                
+             =%%%%%%%%%%%%%%%%%%%%#               
+            %%%%%%%%%%%%%%%%%%%%%%%%              
+           %%%%%%%%%%%%%%%%%%%%%%%%%%.            
+          *%%%%%%%%%%%%%%%%%%%%%%%%%%%            
+          %%%%%%%%%%%%%%%%%%%%%%%%%%%%            
+      %: #%%%%%%%%%%%%%%%%%%%%%%%%%%%%%           
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%+          
+        %%%%%%%%%++#%%%%%%%%%%%%%%%%%%%*          
+       -%:#%#%%         #%%%#%%%%%%%%%%*          
+       %+ @ +%+  -- :   #%%%  +%%%%%%%%   +       
+       *%%# .%       %  *%%#   :%%%%%%#   #*      
+        %%- #.       .% *%%.    %%%%%%   *%%-     
+       %%% :*          %%%%    .%%%%%    %%%=     
+      #%:  %            %%+    %%%%%     %%%      
+      ==  #.                 %%%%%%     +%%#      
+                          *%%%%%%%*     %%%+      
+                         %%%%%%%%%     -%%#       
+                        %%%%%%  *%%%%%%%%         
+                        %%%%-                     
+                        %%+                       
+                         %%                       
+                           %%                     
+                             +=                   
+                          %%%#                                                                     
+                                                                                                                                                     
+    '''
+def werewolf_image(stdscr: curses.window):
+    stdscr.clear()
+    height,width = stdscr. getmaxyx()
+
+    wereimage_lines = wereimage.splitlines()
+    ascii_width = max(len(wereimage_lines) for line in wereimage_lines)
+    start_x= max(0, len(width - ascii_width) // 2)
+
+    wereimage_row = 1
+    
+    for i, line in enumerate(wereimage_lines):
+        row = wereimage_row + i
+        if row >= height - 1:
+            break
+
+        stdscr.addstr(row, start_x, wereimage_lines[:width - start_x -1])
+
+    stdscr.refresh()
