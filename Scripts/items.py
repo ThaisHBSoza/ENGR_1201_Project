@@ -44,14 +44,14 @@ class HealthPotion(Potion):
 
 class DefensePotion(Potion):
     '''
-    Reduce incoming attack damage by half for two turns.
+    Reduce incoming attack damage by half for three turns.
     '''
     def __init__(self, quantity: int = 2):
         super().__init__("Defense Potion", quantity)
 
     def use(self, player: Player) -> tuple[bool, str]:
         '''
-        Activate defense for the next two incoming attacks.
+        Activate defense for the next three incoming attacks.
         '''
         # Potion not available
         if not self.available:
@@ -61,9 +61,9 @@ class DefensePotion(Potion):
             return False, ""
         
         player.defense_active = True
-        player.defense_turns = 2
+        player.defense_turns = 3
         self.quantity -= 1
-        return True, "Take 1/2 damage for two turns."
+        return True, "Take 1/2 damage for three turns."
 
 
 class Inventory:

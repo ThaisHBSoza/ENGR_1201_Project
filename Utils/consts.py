@@ -103,21 +103,19 @@ CREDITS = [
     "Heather Blandon",
     "Kyle Smith",
     "",
-    "Music (from Pixabay):",
-    "8-bit",
-    "Church",
-    "The Return of the 8-bit Era",
+    "Music:",
+    "Pixabay - 8-bit Church",
+    "Pixabay - The Return of the 8-bit Era",
     "",
-    "Title ASCII art made with:",
-    "asciiart.eu/text-to-ascii-art",
+    "Software to Generate and Create ASCII Art:",
+    "https://asciiart.eu/text-to-ascii-art",
+    "https://www.asciiart.eu/image-to-ascii",
     "",
-    "Other ASCII art made with:",
+    "Character ASCII art made from:",
     "Pinterest - Ghoulish Endeavors",
     "https://www.pinterest.com/pin/408279522458939213/",
-    "https://www.asciiart.eu/image-to-ascii",
     "Pinterest - Knight coloring page warrior",
     "https://www.pinterest.com/pin/133208101471057424/",
-    "https://www.asciiart.eu/image-to-ascii",
     "",
     "Tools used:",
     "VS Code, GitHub Desktop, Claude",
@@ -137,7 +135,7 @@ CONTROLS = [
     "",
     "The health potions heal for 50.",
     "",
-    "The defense potions reduce attack damage by half for two turns."
+    "The defense potions reduce attack damage by half for three turns."
 ]
 
 STORY = [
