@@ -81,10 +81,13 @@ KNIGHT = r'''
   :-..:=:.  .:-.   .:. ::-:   --.  .-
     ...:.-::::-::=-:...:.:......-.  :
       :--=-.           :..      :::--.
-      ..:--:.                   :.-:--=:..
-      .:.. .-                   .::::.. .:.
-        .....                        ..:..
 '''
+
+ACTIONS = (
+    "attack",
+    "health",
+    "defense"
+)
 
 MENU_ITEMS = [
     "Play",
@@ -126,7 +129,11 @@ CONTROLS = [
     "",
     "Press the ↓ arrow key to navigate down on a selection.",
     "",
-    "Press the ↵ enter key to execute a selection."
+    "Press the ↵ enter key to execute a selection.",
+    "",
+    "The health potions heal for 50.",
+    "",
+    "The defense potions reduce attack damage by half for two turns."
 ]
 
 STORY = [
@@ -141,3 +148,5 @@ TYPE_SPEED = 0.05
 GENERAL_MUSIC = Path(__file__).resolve().parent.parent / "Assets" / "general-music.mp3"
 
 BOSS_MUSIC = Path(__file__).resolve().parent.parent / "Assets" / "boss-music.mp3"
+
+PLAYER_DAMAGED = Path(__file__).resolve().parent.parent / "Assets" / "player-damaged.wav"

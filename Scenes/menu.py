@@ -1,6 +1,6 @@
+import curses
 from Utils import MENU_ITEMS, TITLE, general_bgm
 from Scenes import SCENES
-import curses
 
 def draw_menu(stdscr: curses.window, selected_idx: int):
     # Initial conditions for the terminal window screen

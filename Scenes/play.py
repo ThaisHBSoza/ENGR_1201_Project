@@ -1,48 +1,73 @@
-from Scenes.battle_scene import battle_scene
-from Utils import STORY, TYPE_SPEED
 import curses
 import time
+from Scenes.battle_scene import battle_scene
+from Utils import STORY, TYPE_SPEED, _draw_prompt
 
-def type_text(stdscr, row, col, text):
-    for i, letter in enumerate(text):
-        #writes letters one at a time
-        stdscr.addstr(row, col + i, letter)
+def type_text(stdscr: curses.window, row: int, col: int, text: str) -> int | None:
+    '''
+    Type one line and return immediately when Enter or q is pressed.
+    '''
+    height, width = stdscr.getmaxyx()
+    if row < 0 or row >= height or col >= width - 1:
+        return None
+
+    # Drawing enumeration and looping logic, going at TYPE_SPEED
+    for index, letter in enumerate(text):
+        x = col + index
+        if x >= width - 1:
+            break
+        try:
+            stdscr.addch(row, x, letter)
+        except curses.error:
+            pass
         stdscr.refresh()
+
+        key = stdscr.getch()
+        if key in (curses.KEY_ENTER, 10, 13) or key == ord("q"):
+            return key
         time.sleep(TYPE_SPEED)
+    return None
 
 def play(stdscr: curses.window):
     '''
-    Scene where the player gets introduced the setting
-    of the game.
+    Show the story intro; Enter can skip directly to the battle.
     '''
-    stdscr.clear()
+    stdscr.erase()
     height, width = stdscr.getmaxyx()
-    
-    go_to_fight_text = "Go to fight scene by pressing enter."
-    
-    # Get window dimensions to align the text
-    total_height = len(STORY) + 2
-    start_row = (height - total_height) // 2
-    longest_line = max(len(line) for line in STORY)
-    start_col = (width - longest_line) // 2
+    start_row = max(1, (height - len(STORY)) // 2 - 1)
+    story_width = max(len(line) for line in STORY)
+    start_col = max(0, (width - story_width) // 2)
+    stdscr.keypad(True)
+    _draw_prompt(stdscr, "Press Enter to skip to the battle.")
 
-    # # Type out story, one line at a time
-    # for row, line in enumerate(STORY):
-    #     type_text(stdscr, start_row + row, start_col, line)
+    skipped = False
+    stdscr.nodelay(True)
+    try:
+        for index, line in enumerate(STORY):
+            row = start_row + index
+            col = start_col
+            if row >= height - 3:
+                break
 
-    # Center the prompt beneath the story
-    prompt_col = (width - len(go_to_fight_text)) // 2
-
-    stdscr.addstr(start_row + len(STORY) + 1, prompt_col, go_to_fight_text, curses.A_REVERSE)
-    stdscr.refresh()
-
-    # Initialize the battle
-    while True:
-        key = stdscr.getch()
-        
-        if key in (curses.KEY_ENTER, 10, 13):
-            #TODO implement the functionality to allow the player to skip the dialouge and go straight to battle
-            #There's also somewhat of a bug with this one
-            battle_scene(stdscr)
+            key = type_text(stdscr, row, col, line)
             
-            return
+            # Allow player to skip dialouge
+            if key in (curses.KEY_ENTER, 10, 13):
+                skipped = True
+                break
+            if key == ord("q"):
+                return
+            time.sleep(TYPE_SPEED)
+    finally:
+        stdscr.nodelay(False)
+
+    # Player not skip dialouge, allow to go to battle screen.
+    if not skipped:
+        while True:
+            key = stdscr.getch()
+            if key in (curses.KEY_ENTER, 10, 13):
+                break
+            if key == ord("q"):
+                return
+
+    battle_scene(stdscr)
