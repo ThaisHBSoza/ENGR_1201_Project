@@ -6,7 +6,8 @@ class Boss:
     '''
     def __init__(self):
         self.character = "werewolf"
-        self.health = 300
+        self.total_health = 300
+        self.current_health = 300
         self.damage = 25
     
     def abilities(target: Player):

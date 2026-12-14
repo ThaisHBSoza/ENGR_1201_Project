@@ -7,6 +7,7 @@ def credits(stdscr: curses.window, win_condition: str = ""):
     go back to the title screen. This is also the scene that gets played when we defeat
     the werewolf.
     '''
+    #TODO might consider writing the following as a function too; same as controls.py
     stdscr.clear()
     height, width = stdscr.getmaxyx()
     #I need Python to give me the position (i) and text at that position (line).

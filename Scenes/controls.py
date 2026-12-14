@@ -6,7 +6,7 @@ def controls(stdscr: curses.window):
     Shows the controls to the player on how to navigate
     the game and gives an initial guide on fighting.
     '''
-   
+    #TODO might consider writing the following as a function too; same as credits.py
     stdscr.clear()
     height, width = stdscr.getmaxyx()
     #I need Python to give me the position (i) and text at that position (line). 

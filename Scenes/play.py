@@ -26,9 +26,9 @@ def play(stdscr: curses.window):
     longest_line = max(len(line) for line in STORY)
     start_col = (width - longest_line) // 2
 
-    # Type out story, one line at a time
-    for row, line in enumerate(STORY):
-        type_text(stdscr, start_row + row, start_col, line)
+    # # Type out story, one line at a time
+    # for row, line in enumerate(STORY):
+    #     type_text(stdscr, start_row + row, start_col, line)
 
     # Center the prompt beneath the story
     prompt_col = (width - len(go_to_fight_text)) // 2
@@ -42,6 +42,7 @@ def play(stdscr: curses.window):
         
         if key in (curses.KEY_ENTER, 10, 13):
             #TODO implement the functionality to allow the player to skip the dialouge and go straight to battle
+            #There's also somewhat of a bug with this one
             battle_scene(stdscr)
             
             return

@@ -1,5 +1,6 @@
 from Utils import general_bgm, boss_bgm
 from Scenes.credits import credits
+from Scripts import Boss, Player
 import curses
 
 def battle_scene(stdscr: curses.window):
@@ -17,6 +18,8 @@ def battle_scene(stdscr: curses.window):
     stdscr.clear()
     stdscr.addstr(0, 0, "Press 'q' to return to menu.", curses.A_REVERSE)
     stdscr.refresh()
+
+    #TODO: call the boss and player
 
     while True:
         #TODO where the boss and fighting logic will live
