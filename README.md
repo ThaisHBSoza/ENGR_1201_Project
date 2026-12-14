@@ -30,7 +30,8 @@ ENGR_1201_Project/
 │
 ├── Assets/
 │   ├── general-music.mp3
-│   └── boss-music.mp3
+│   ├── boss-music.mp3
+|   └── player-damaged.wav
 │
 ├── Docs/
 │   ├── story-outline.png
@@ -59,5 +60,5 @@ ENGR_1201_Project/
     ├── exit_control.py
     ├── fetch_music.py
     ├── fetch_sfx.py
-    └── screen.py
+    └── screen_helper.py
 ```
