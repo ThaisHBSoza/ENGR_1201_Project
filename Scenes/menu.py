@@ -8,28 +8,32 @@ def draw_menu(stdscr: curses.window, selected_idx: int):
     height, width = stdscr.getmaxyx()
 
     title = TITLE
+    #Turns the ASCII Title into a list with a line per item
     title_lines = title.splitlines()
 
     title_y = 1
+    #Here, python finds the max width of the Title and centers it
     title_x = max(0, (width - max(len(line) for line in title_lines)) // 2)
 
     # Get deminsions needed for the title
     for i, line in enumerate(title_lines):
         y = title_y + i
-
+        #Prevents row from going past the bottom
         if y >= height - 1:
             break
-
+        #Cut any line that is too wide for the window
         line = line[:width - title_x - 1]
 
         stdscr.addstr(y, title_x, line, curses.A_BOLD)
 
     # Get deminsions needed for menu items
+    #The menu is below the title
     for idx, item in enumerate(MENU_ITEMS):
         y = 3 + len(title_lines) + idx
         x = max(0, (width - len(item)) // 2)
         if y >= height - 1:
             break
+        #Highlight on, draw, highlight off
         if idx == selected_idx:
             stdscr.attron(curses.A_REVERSE)
             stdscr.addstr(y, x, item)
@@ -40,7 +44,9 @@ def draw_menu(stdscr: curses.window, selected_idx: int):
     stdscr.refresh()
 
 def run_menu(stdscr: curses.window):
+    #hide blinking cursor
     curses.curs_set(0)
+    #arrow keys work
     stdscr.keypad(True)
     selected_idx = 0
     
@@ -51,7 +57,7 @@ def run_menu(stdscr: curses.window):
     while True:
         draw_menu(stdscr, selected_idx)
         key = stdscr.getch()
-
+        #Highlight goes up & down
         if key == curses.KEY_UP:
             selected_idx = (selected_idx - 1) % len(MENU_ITEMS)
         elif key == curses.KEY_DOWN:
