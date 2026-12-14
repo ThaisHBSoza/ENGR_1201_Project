@@ -1,4 +1,4 @@
-from Utils import CREDITS
+from Utils import CREDITS, exit_control
 import curses
 
 def credits(stdscr: curses.window, win_condition: str = ""):
@@ -26,18 +26,4 @@ def credits(stdscr: curses.window, win_condition: str = ""):
         stdscr.addstr(row, col, line[:width - 1])
         
     #Display exit instructions
-    exit_text = "Press Enter to Return to Menu"
-    exit_row = height - 10
-    exit_col = max(0, (width - len(exit_text)) // 2)
-    
-    stdscr.addstr(exit_row, exit_col, exit_text, curses.A_REVERSE)
-    
-    #Let's the player see the text 
-    stdscr.refresh()
-    
-    #Allow player to return back to menu
-    while True:
-        key = stdscr.getch()
-        
-        if key in (curses.KEY_ENTER, 10, 13):
-            return
+    exit_control(stdscr, height, width)
